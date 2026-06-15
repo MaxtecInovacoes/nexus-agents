@@ -1,0 +1,16 @@
+[Unit]
+Description=Nexus Agents API
+After=network.target postgresql.service redis.service
+
+[Service]
+Type=simple
+User=nexus
+WorkingDirectory=/opt/nexus-agents/backend
+Environment="PATH=/opt/nexus-agents/backend/venv/bin"
+Environment="PYTHONPATH=/opt/nexus-agents/backend"
+ExecStart=/opt/nexus-agents/backend/venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 2
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
